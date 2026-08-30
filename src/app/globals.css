@@ -12,15 +12,130 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .app-page {
+    @apply flex min-h-screen items-center justify-center bg-slate-100 px-4 py-8;
+  }
+
+  .app-card {
+    @apply w-full max-w-md rounded-2xl bg-white p-8 shadow-lg;
+  }
+
+  .page-title {
+    @apply text-3xl font-bold text-slate-900;
+  }
+
+  .page-description {
+    @apply mt-4 leading-relaxed text-slate-600;
+  }
+
+  .primary-button {
+    @apply mt-8 w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition-colors hover:bg-blue-700;
+  }
+
+  .game-card {
+    @apply max-w-xl;
+  }
+
+  .game-header {
+    @apply flex items-center justify-between gap-4;
+  }
+
+  .game-progress {
+    @apply text-sm font-medium text-slate-500;
+  }
+
+  .code-panel {
+    @apply mt-8 overflow-x-auto rounded-xl bg-slate-950 p-6 text-xl font-semibold text-emerald-300 whitespace-pre-wrap;
+  }
+
+  .answer-actions {
+    @apply mt-6 grid grid-cols-2 gap-3;
+  }
+
+  .answer-button {
+    @apply rounded-lg px-4 py-3 font-semibold transition-colors;
+  }
+
+  .answer-button-2back {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+  }
+
+  .answer-button-next {
+    @apply bg-slate-200 text-slate-800 hover:bg-slate-300;
+  }
+
+  .game-status {
+    @apply mt-6 flex items-center justify-between gap-4 text-sm;
+  }
+
+  .miss-count {
+    @apply font-semibold text-slate-600;
+  }
+
+  .feedback-message {
+    @apply min-h-5 font-semibold text-slate-700;
+  }
+
+  .result-card {
+    @apply max-w-2xl;
+  }
+
+  .result-header {
+    @apply flex items-center justify-between gap-4;
+  }
+
+  .result-summary {
+    @apply mt-6 rounded-xl bg-blue-50 p-5 text-center;
+  }
+
+  .result-summary-label {
+    @apply text-sm font-medium text-slate-600;
+  }
+
+  .result-summary-value {
+    @apply mt-1 text-4xl font-bold text-blue-700;
+  }
+
+  .result-heading {
+    @apply mt-8 text-xl font-bold text-slate-900;
+  }
+
+  .result-list {
+    @apply mt-4 space-y-3;
+  }
+
+  .result-item {
+    @apply rounded-xl border border-slate-200 p-4;
+  }
+
+  .result-problem {
+    @apply font-semibold text-slate-800;
+  }
+
+  .result-code {
+    @apply mt-2 block rounded-md bg-slate-100 px-3 py-2 font-mono text-sm text-slate-800 whitespace-pre-wrap;
+  }
+
+  .result-details {
+    @apply mt-4 space-y-2 text-sm text-slate-600;
+  }
+
+  .result-feedback {
+    @apply font-semibold;
+  }
+
+  .result-correct {
+    @apply text-emerald-700;
+  }
+
+  .result-incorrect {
+    @apply text-red-600;
+  }
 }
